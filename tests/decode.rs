@@ -294,7 +294,7 @@ fn truncated_vp8_partition_claim_returns_unexpected_eof() {
     let mut buf = vec![0u8; decoder.output_buffer_size().unwrap()];
     let err = decoder.read_image(&mut buf).unwrap_err();
     assert!(
-        matches!(err, image_webp::DecodingError::IoError(e) if e.kind() == std::io::ErrorKind::UnexpectedEof),
+        matches!(err, image_webp::DecodingError::IoError(ref e) if e.kind() == std::io::ErrorKind::UnexpectedEof),
         "expected UnexpectedEof, got {err:?}"
     );
 }
